@@ -1,0 +1,14 @@
+# Node / React
+node_modules/
+
+# Environment files
+.env
+.env.local
+
+# Python
+__pycache__/
+venv/
+
+# Build
+dist/
+build/

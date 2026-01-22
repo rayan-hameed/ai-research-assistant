@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+langchain
+langchain-groq
+langchain-community
+tavily-python
+python-dotenv
+pydantic
+requests
