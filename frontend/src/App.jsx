@@ -92,11 +92,11 @@ function App() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="max-w-2xl mx-auto mb-16 px-2 sm:px-0"
+          className="w-full max-w-2xl mx-auto mb-16 px-4"
         >
-          <form onSubmit={handleSubmit} className="relative group">
+          <form onSubmit={handleSubmit} className="relative group w-full">
             <div className={`absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 ${status === 'loading' ? 'animate-pulse' : ''}`}></div>
-            <div className="relative bg-white rounded-xl shadow-xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 ring-1 ring-gray-100">
+            <div className="relative bg-white rounded-xl shadow-xl p-2 flex flex-col md:flex-row items-stretch md:items-center gap-2 ring-1 ring-gray-100">
               <div className="flex items-center flex-1 px-2">
                 <Search className="ml-2 text-gray-400 shrink-0" size={20} />
                 <input
