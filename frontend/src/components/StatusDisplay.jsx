@@ -12,14 +12,14 @@ const steps = [
 const StatusDisplay = ({ currentStep }) => {
     return (
         <div className="w-full max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-6 mb-8 border border-gray-100">
-            <h3 className="text-lg font-semibold text-gray-800 mb-6">Agent Workflow Status</h3>
-            <div className="relative flex justify-between">
-                {/* Progress Bar Background */}
-                <div className="absolute top-1/2 left-0 w-full h-1 bg-gray-100 -translate-y-1/2 rounded-full -z-10" />
+            <h3 className="text-lg font-semibold text-gray-800 mb-6 text-center sm:text-left">Agent Workflow Status</h3>
+            <div className="relative flex flex-col sm:flex-row justify-between gap-6 sm:gap-0">
+                {/* Progress Bar Background (only visible on desktop) */}
+                <div className="hidden sm:block absolute top-[20px] left-0 w-full h-1 bg-gray-100 rounded-full -z-10" />
 
-                {/* Active Progress Bar */}
+                {/* Active Progress Bar (only visible on desktop) */}
                 <motion.div
-                    className="absolute top-1/2 left-0 h-1 bg-blue-500 -translate-y-1/2 rounded-full -z-10 transition-all duration-500"
+                    className="hidden sm:block absolute top-[20px] left-0 h-1 bg-blue-500 rounded-full -z-10 transition-all duration-500"
                     style={{ width: `${((steps.findIndex(s => s.id === currentStep) + 1) / steps.length) * 100}%` }}
                 />
 
@@ -35,9 +35,9 @@ const StatusDisplay = ({ currentStep }) => {
                     }
 
                     return (
-                        <div key={step.id} className="flex flex-col items-center gap-2 bg-white px-2">
+                        <div key={step.id} className="flex flex-row sm:flex-col items-center gap-4 sm:gap-2 bg-white px-2 z-10">
                             <div className={`
-                w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300
+                w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300 shrink-0
                 ${statusStyles}
               `}>
                                 {isCompleted ? (
@@ -48,14 +48,14 @@ const StatusDisplay = ({ currentStep }) => {
                                     <Circle size={20} />
                                 )}
                             </div>
-                            <span className={`text-xs font-medium ${isActive || isCompleted ? 'text-blue-600' : 'text-gray-400'}`}>
+                            <span className={`text-sm sm:text-xs font-medium ${isActive || isCompleted ? 'text-blue-600' : 'text-gray-400'}`}>
                                 {step.label}
                             </span>
                         </div>
                     );
                 })}
             </div>
-        </div >
+        </div>
     );
 };
 

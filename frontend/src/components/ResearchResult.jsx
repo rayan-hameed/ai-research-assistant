@@ -13,15 +13,15 @@ const ResearchResult = ({ data }) => {
             className="max-w-4xl mx-auto space-y-8"
         >
             <div className="bg-white rounded-xl shadow-xl overflow-hidden border border-gray-100">
-                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-6 text-white">
+                <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 md:p-6 text-white">
                     <div className="flex items-center gap-3 mb-2 opacity-90">
                         <FileText size={20} />
                         <span className="text-sm font-medium uppercase tracking-wider">Comprehensive Report</span>
                     </div>
-                    <h2 className="text-3xl font-bold">{data.topic}</h2>
+                    <h2 className="text-2xl md:text-3xl font-bold">{data.topic}</h2>
                 </div>
 
-                <div className="p-8 prose prose-blue max-w-none">
+                <div className="p-4 md:p-8 prose prose-blue max-w-none prose-sm md:prose-base">
                     <ReactMarkdown>{data.final_report}</ReactMarkdown>
                 </div>
             </div>

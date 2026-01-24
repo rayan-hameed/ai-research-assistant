@@ -79,10 +79,10 @@ function App() {
             <Sparkles size={16} />
             <span>Powered by Multi-Agent AI</span>
           </motion.div>
-          <h2 className="text-4xl font-bold text-gray-900 mb-4 tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 tracking-tight">
             Deep Research on Any Topic
           </h2>
-          <p className="text-lg text-gray-500">
+          <p className="text-base md:text-lg text-gray-500">
             Deploy autonomous agents to research, analyze, and write comprehensive reports for you in seconds.
           </p>
         </div>
@@ -92,20 +92,22 @@ function App() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="max-w-2xl mx-auto mb-16"
+          className="max-w-2xl mx-auto mb-16 px-2 sm:px-0"
         >
           <form onSubmit={handleSubmit} className="relative group">
             <div className={`absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 ${status === 'loading' ? 'animate-pulse' : ''}`}></div>
-            <div className="relative bg-white rounded-xl shadow-xl p-2 flex items-center gap-2 ring-1 ring-gray-100">
-              <Search className="ml-4 text-gray-400" size={24} />
-              <input
-                type="text"
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                placeholder="What would you like to research? e.g. 'Future of Quantum Computing'"
-                className="flex-1 px-4 py-4 outline-none text-lg text-gray-800 placeholder:text-gray-400 bg-transparent"
-                disabled={status === 'loading'}
-              />
+            <div className="relative bg-white rounded-xl shadow-xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 ring-1 ring-gray-100">
+              <div className="flex items-center flex-1 px-2">
+                <Search className="ml-2 text-gray-400 shrink-0" size={20} />
+                <input
+                  type="text"
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  placeholder="What would you like to research?"
+                  className="w-full px-3 py-3 outline-none text-base md:text-lg text-gray-800 placeholder:text-gray-400 bg-transparent"
+                  disabled={status === 'loading'}
+                />
+              </div>
               <button
                 type="submit"
                 disabled={status === 'loading' || !topic.trim()}
